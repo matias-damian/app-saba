@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicio de atención al cliente</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+  <main class="login-page">
+    <section class="card login-card">
+      <div class="brand"><img class="brand__img" src="img/saba-logo.png" alt="Saba" style="height:44px"></div>
+      <h1>Servicio de atención al cliente</h1>
+      <form id="form" novalidate>
+        <div class="field"><label for="pass">Contraseña</label><input id="pass" class="input" type="password" autocomplete="current-password" required></div>
+        <p class="error-text" id="error" role="alert" hidden></p>
+        <button class="btn btn--primary" id="enviar" type="submit">Entrar</button>
+      </form>
+    </section>
+  </main>
+  <script type="module">
+    import { api } from './js/api.js';
+    api.me().then((r) => { if (r.autenticado) location.replace('index.html'); }).catch(() => {});
+    const f = document.getElementById('form'), err = document.getElementById('error'), btn = document.getElementById('enviar');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const pass = f.pass.value;
+      if (!pass) { err.textContent = 'Ingresa la contraseña'; err.hidden = false; return; }
+      btn.disabled = true; btn.textContent = 'Entrando…';
+      try {
+        await api.login(pass);
+        location.href = 'index.html#/resumen';
+      } catch (ex) {
+        err.textContent = ex.message; err.hidden = false;
+        btn.disabled = false; btn.textContent = 'Entrar';
+      }
+    });
+  </script>
+</body>
+</html>
