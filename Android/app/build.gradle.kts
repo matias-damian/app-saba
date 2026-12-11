@@ -25,7 +25,7 @@ android{
         applicationId = "cl.saba.operaciones"
         minSdk = 24
         targetSdk = 36
-        buildConfigField("String", "SAU_URL", "\"http://10.0.2.2:8080/\"")
+        buildConfigField("String", "SAU_URL", "\"https://sau.dogao.org/\"")
         versionCode = 1
         versionName = "0.1"
         buildConfigField("String", "MICROSOFT_CLIENT_ID", "\"$microsoftClientId\"")
