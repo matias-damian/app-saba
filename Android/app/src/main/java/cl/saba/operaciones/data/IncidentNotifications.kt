@@ -19,7 +19,7 @@ class IncidentNotifications(private val context: Context){
     private val manager = context.getSystemService(NotificationManager::class.java)
 
     init{
-        if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel("seguimientos", "Seguimientos de SAU", NotificationManager.IMPORTANCE_DEFAULT))
+        if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel("seguimientos", "Seguimientos del SAC", NotificationManager.IMPORTANCE_DEFAULT))
     }
 
     fun showNewFollowups(incidents: List<Incident>){

@@ -7,7 +7,7 @@ import cl.saba.operaciones.data.IncidentDraftStore
 import cl.saba.operaciones.data.IncidentRepository
 import cl.saba.operaciones.data.MicrosoftProfile
 import cl.saba.operaciones.data.ParkingRepository
-import cl.saba.operaciones.data.SauApi
+import cl.saba.operaciones.data.SacApi
 import cl.saba.operaciones.domain.IncidentDraft
 import cl.saba.operaciones.domain.IncidentPriority
 import cl.saba.operaciones.domain.Parking
@@ -42,7 +42,7 @@ class ViewModelTest{
 
     @Test fun parkingSelectionAndResources() = runTest(dispatcher){
         val repository = mockk<ParkingRepository>(relaxed = true)
-        val api = mockk<SauApi>()
+        val api = mockk<SacApi>()
         coEvery { repository.load() } returns ParkingCatalog(listOf(parking), null)
         coEvery { api.guides() } returns emptyList()
         coEvery { api.contacts() } returns emptyList()

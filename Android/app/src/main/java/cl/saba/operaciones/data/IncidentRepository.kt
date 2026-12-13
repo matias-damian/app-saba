@@ -17,7 +17,7 @@ import okio.BufferedSink
 import okio.source
 import org.json.JSONObject
 
-class IncidentRepository(private val context: Context, private val api: SauApi = ApiClient.sau){
+class IncidentRepository(private val context: Context, private val api: SacApi = ApiClient.sac){
     suspend fun list(parkingId: String): List<Incident>{
         val items = mutableListOf<Incident>()
         var page = 1

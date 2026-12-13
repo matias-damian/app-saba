@@ -7,5 +7,5 @@
 **/local.properties
 **/*.jks
 **/signing.properties
-SAU/backend/*.db*
-SAU/backend/evidencias/
+SAC/backend/*.db*
+SAC/backend/evidencias/

@@ -307,7 +307,7 @@ internal fun IncidentDetailScreen(incident: Incident, onHome: () -> Unit){
         Text("Reporte y evidencia", fontWeight = FontWeight.SemiBold, color = SabaUiColors.ink)
         Text(incident.observations, color = SabaUiColors.ink)
         incident.attachments.forEach { EvidenceThumbnail(it.uri, Modifier.fillMaxWidth().height(200.dp)) }
-        Text("Seguimientos de SAU", fontWeight = FontWeight.SemiBold, color = SabaUiColors.ink)
+        Text("Seguimientos del SAC", fontWeight = FontWeight.SemiBold, color = SabaUiColors.ink)
         val followups = incident.events.filter { it.type == "SEGUIMIENTO" }
         if (followups.isEmpty()) Text("Sin seguimientos registrados", color = SabaUiColors.muted)
         followups.forEach { event ->

@@ -5,9 +5,9 @@ Sistema para **reportar y dar seguimiento a fallas en los estacionamientos de Sa
 | Parte | Qué es | Para quién |
 |---|---|---|
 | **App Android** (`Android/`) | App móvil para reportar un incidente (equipo, falla, prioridad, fotos), ver su estado y consultar guías y contactos. | Operadores en terreno |
-| **Aplicación web SAU** (`SAU/`) | Página web de gestión (*Servicio de atención al cliente*) y el servidor que la respalda. Recibe los incidentes de la app y permite darles seguimiento y cerrarlos. | Equipo de soporte |
+| **Aplicación web SAC** (`SAC/`) | Página web de gestión (*Servicio de atención al cliente*) y el servidor que la respalda. Recibe los incidentes de la app y permite darles seguimiento y cerrarlos. | Equipo de soporte |
 
-🌐 **Aplicación web:** http://sau.dogao.org/
+🌐 **Aplicación web:** https://sac.dogao.org/
 La app Android se conecta a esta misma dirección.
 
 ---
@@ -16,7 +16,7 @@ La app Android se conecta a esta misma dirección.
 
 No hay nada que instalar: solo necesitas un navegador.
 
-1. Abre **http://sau.dogao.org/**
+1. Abre **https://sac.dogao.org/**
 2. Escribe la contraseña de acceso y pulsa **Entrar**.
 3. Desde el menú lateral puedes ir a:
    - **Resumen:** estado general y últimos incidentes.
@@ -29,7 +29,7 @@ No hay nada que instalar: solo necesitas un navegador.
 ## Cómo funciona
 
 ```
- App Android  ──── HTTPS ────►  SAU (Spring Boot)  ◄────  Aplicación web (navegador)
+ App Android  ──── HTTPS ────►  SAC (Spring Boot)  ◄────  Aplicación web (navegador)
  (reporta fallas)               · API REST en /api         (login con contraseña)
                                 · base de datos saba.db
                                 · fotos en evidencias/
@@ -37,7 +37,7 @@ No hay nada que instalar: solo necesitas un navegador.
 
 1. El operador abre la app, inicia sesión con su cuenta **Microsoft** y elige el estacionamiento.
 2. Reporta una falla: equipo, tipo de falla, prioridad, observaciones (mínimo 10 caracteres) y hasta 5 fotos.
-3. El incidente llega a SAU. El equipo de soporte lo ve en la aplicación web, escribe seguimientos y lo cierra.
+3. El incidente llega a SAC. El equipo de soporte lo ve en la aplicación web, escribe seguimientos y lo cierra.
 4. El operador puede ver el estado y el historial desde la app.
 
 ---
@@ -52,12 +52,12 @@ app-saba-master/
 │   ├── app/src/main/java/cl/saba/operaciones/
 │   │   ├── ui/            Pantallas (inicio de sesión, estacionamientos, incidentes)
 │   │   ├── presentation/  ViewModels
-│   │   ├── data/          Conexión con SAU (Retrofit), login Microsoft, borradores y notificaciones
+│   │   ├── data/          Conexión con SAC (Retrofit), login Microsoft, borradores y notificaciones
 │   │   └── domain/        Modelos (Incident, Parking)
 │   └── app/src/main/assets/parkings.json   Lista de estacionamientos
-└── SAU/
+└── SAC/
     ├── backend/           Servidor Java (Spring Boot 3.5, Java 17, SQLite)
-    │   ├── sau.jar        Servidor ya compilado
+    │   ├── sac.jar        Servidor ya compilado
     │   └── src/           Código fuente
     └── frontend/          Aplicación web (HTML, CSS y JavaScript, sin compilar)
 ```
@@ -80,7 +80,7 @@ El APK queda en `Android/app/build/outputs/apk/`. Para instalarlo en el teléfon
 
 ## 2. Qué hace cada parte
 
-### Aplicación web SAU
+### Aplicación web SAC
 - **Resumen** con métricas e incidentes recientes.
 - **Incidentes:** lista, detalle con historial de seguimiento, comentarios y botón para **cerrar** el caso con su resolución. Estados: `ABIERTO` y `CERRADO`.
 - **Guías** de ayuda y **Contactos** de soporte: crear, editar y consultar.

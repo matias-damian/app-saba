@@ -10,14 +10,14 @@ import cl.saba.operaciones.data.ParkingRepository
 import cl.saba.operaciones.data.ApiClient
 import cl.saba.operaciones.data.Guide
 import cl.saba.operaciones.data.SupportContact
-import cl.saba.operaciones.data.SauApi
+import cl.saba.operaciones.data.SacApi
 import cl.saba.operaciones.domain.Parking
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 
 data class HomeState(val parkings: List<Parking> = emptyList(), val selectedId: String? = null, val isLoading: Boolean = true, val isSaving: Boolean = false, val error: Int? = null, val guides: List<Guide> = emptyList(), val contacts: List<SupportContact> = emptyList(), val equipment: Map<String, List<String>> = emptyMap())
 
-class HomeViewModel(private val repository: ParkingRepository, private val api: SauApi = ApiClient.sau) : ViewModel(){
+class HomeViewModel(private val repository: ParkingRepository, private val api: SacApi = ApiClient.sac) : ViewModel(){
     private val state = MutableStateFlow(HomeState())
     val uiState = state.asStateFlow()
 

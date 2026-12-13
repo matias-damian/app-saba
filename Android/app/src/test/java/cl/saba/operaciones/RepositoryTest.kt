@@ -51,7 +51,7 @@ class RepositoryTest{
     }
 
     @Test fun reportsUseServerIdsAndAllPages() = runTest{
-        val api = mockk<SauApi>()
+        val api = mockk<SacApi>()
         coEvery { api.incidents("1", 1) } returns IncidentPage(listOf(response), 2)
         coEvery { api.incidents("1", 2) } returns IncidentPage(listOf(response.copy(id = 2)), 2)
         val records = IncidentRepository(context, api).list("1")
@@ -62,7 +62,7 @@ class RepositoryTest{
     }
 
     @Test fun aReportCanBeSentWithoutPhotosOrWithAnActualFile() = runTest{
-        val api = mockk<SauApi>()
+        val api = mockk<SacApi>()
         val body = slot<okhttp3.RequestBody>()
         val parts = slot<List<okhttp3.MultipartBody.Part>>()
         coEvery { api.create(capture(body), capture(parts)) } returns response
@@ -86,7 +86,7 @@ class RepositoryTest{
         val notifications = IncidentNotifications(context)
         val incident = response.toIncident()
         notifications.showNewFollowups(listOf(incident))
-        val updated = incident.copy(events = incident.events + IncidentEvent(2, "SEGUIMIENTO", "SAU", "Se revisó el cajero", System.currentTimeMillis()))
+        val updated = incident.copy(events = incident.events + IncidentEvent(2, "SEGUIMIENTO", "SAC", "Se revisó el cajero", System.currentTimeMillis()))
         notifications.showNewFollowups(listOf(updated))
         notifications.showNewFollowups(listOf(updated))
         val manager = context.getSystemService(NotificationManager::class.java)
